@@ -1,0 +1,39 @@
+import { defineConfig, loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
+import jsconfigPaths from 'vite-jsconfig-paths';
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const API_URL = `${env.VITE_APP_BASE_NAME}`;
+  const PORT = 4000;
+
+  return {
+    server: {
+      open: true,
+      port: PORT,
+      host: true, // Listen on all addresses including your domain
+      allowedHosts: ['evargoservices.in', 'www.evargoservices.in', 'localhost'],
+      // 🔹 Proxy should be INSIDE server block
+      proxy: {
+        '/api/v1': {
+          target: API_URL,
+          changeOrigin: true,
+          secure: false
+        }
+      }
+    },
+    preview: {
+      open: true,
+      host: true,
+      port: PORT
+    },
+    define: {
+      global: 'window'
+    },
+    resolve: {
+      alias: []
+    },
+    base: API_URL,
+    plugins: [react(), jsconfigPaths()]
+  };
+});

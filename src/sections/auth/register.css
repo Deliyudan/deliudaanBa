@@ -1,0 +1,77 @@
+
+    .auth{ font-size:15px;color:#444}
+ .alert-danger {
+    color: #852525;
+    background-color: #ffdada;
+    border-color: #ffcbcb;
+ }
+ .alert-success {
+       background-color: rgb(229 239 229);
+ }
+ #otpg{display: none} 
+ .form-control{
+    padding: 10px 30px 10px 39px;    
+    box-shadow: 0px 1px 5px 0px #7939CC;    
+      height: 40px;
+        font-size: 14px;
+ }
+ .form-group i{    position: absolute;
+    padding: 10px 12px 10px 13px;
+     color: #7939CC;
+    border-radius: 8px 0px 0px 8px;
+     height: 39px;
+    margin-bottom: 3px;
+ }
+ .purle{ color:#7939CC}
+ input:focus {
+    box-shadow: 0px 1px 5px 0px #7939CC !important;
+}
+.btn-google.btn-social-icon-text {
+    padding: 6px 19px;
+    background: #fff;
+    color: #777a7a;
+    border: 1px solid #777;
+    font-size: 14px;
+    border-radius: 9px;
+}
+.gimg{    width: 23px;
+    margin-right: 10px;
+    vertical-align: middle;}
+   
+.cdiv{ width: 88%; margin: auto}
+.list li{line-height: 1.8}
+#sectiontwo .list li{line-height: inherit; font-size: 17px}
+.newletter{    padding: 48px !important;
+    background: rgb(255 255 255 / 29%);
+    border: 1px solid #fff;
+    border-radius: 14px;
+} 
+
+    .mypaddingwrapper{
+        padding: 1rem !important;
+    }
+    .content-wrapper{
+        background: #fff; padding: 4rem  0 4rem 4rem; overflow: hidden
+    }
+    
+    @media  (max-width:767px){
+        .login-section{
+            height: inherit !important;
+        }
+        #sectiontwo .list li{line-height: 1.5; font-size: 14px}
+        .list li{line-height: 1.5; }
+        .mypaddingwrapper{
+        padding: 0rem !important;
+    }
+    .content-wrapper{
+        padding: 15px; 
+    }
+    .btn_newletter {
+right: inherit;
+    position: relative !important;
+
+}
+.newsletter_input{
+    width: 100%;
+}
+    }

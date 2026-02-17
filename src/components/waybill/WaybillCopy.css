@@ -1,0 +1,250 @@
+/* WaybillCopy.css */
+
+* {
+  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.bg {
+  background-color: #ffffff;
+  padding: 10px;
+}
+
+.waybill-wrapper {
+  width: 100%;
+}
+
+/* A4 = 210mm x 297mm
+   Waybill area = 205mm x 392mm (height can span multiple pages) */
+
+.waybill-page {
+  width: 205mm;
+  min-height: 392mm;
+  margin: 0 auto;
+}
+
+.table-container {
+  overflow: hidden;
+  margin: 0 auto 15px;
+  display: flex;
+  justify-content: center;
+  width: 205mm; /* physical width for table area */
+}
+
+.table {
+  float: left;
+  padding: 10px;
+}
+
+tbody {
+  display: table-row-group;
+  vertical-align: middle;
+}
+
+table {
+  display: table;
+  border-collapse: separate;
+  box-sizing: border-box;
+  border-spacing: 0;
+}
+
+table.table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+tr {
+  display: table-row;
+  vertical-align: inherit;
+}
+
+/* Borders */
+.border {
+  border: 1px solid #000000;
+}
+
+.border1 {
+  border: 1px solid #000000;
+}
+
+.border-3-sides {
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  border-left: 1px solid #000000;
+}
+
+.border-right {
+  border-right: 1px solid #000000;
+}
+
+/* Cells */
+table th,
+table td {
+  border: 1% solid #000000;
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.row-1-column-1 {
+  /* border-right: 1px solid #000000; */
+  font-size: 12px;
+}
+
+.row-1-column-2 {
+  font-size: 12px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.font-15 {
+  font-size: 15px !important;
+}
+
+.font-20 {
+  font-size: 20px;
+}
+
+.padding-6 {
+  padding: 6px;
+}
+
+.vert-mid-pad-6 {
+  vertical-align: middle;
+  padding: 6px;
+}
+
+p {
+  margin-block: 0;
+}
+
+/* Print button */
+.tm_invoice_btn.tm_color1 {
+  background-color: rgba(0, 122, 255, 0.1);
+  color: #007aff;
+  border-radius: 5px 5px 0 0;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.tm_invoice_btn .tm_btn_icon {
+  padding: 0;
+  display: flex;
+  height: 42px;
+  width: 42px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm_btn_text {
+  padding: 0 6px;
+}
+
+.row {
+  display: flex;
+}
+
+.col-12 {
+  width: 100%;
+}
+
+/* Charges inputs */
+.lcharge {
+  border: none;
+  border-bottom: 0.1rem dotted #000000;
+}
+
+.lcharge:focus {
+  outline: none;
+  border: none;
+  border-bottom: 0.1rem dotted #000000;
+}
+
+.waybill-not-selected {
+  /* hide non-selected waybills on screen if you want */
+  display: none;
+}
+
+.nob {
+  border: none !important;
+}
+
+/* --- PRINT RULES --- */
+
+.no-print {
+  display: block;
+}
+
+/* table {
+  border-collapse: separate;
+  border-spacing: 2px;
+} */
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Hide everything except waybill area */
+  body * {
+    visibility: hidden;
+  }
+
+  .waybill-print-area,
+  .waybill-print-area * {
+    visibility: visible;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+  }
+
+  .nob {
+    border: none !important;
+  }
+
+  .border {
+    border: 1px solid #000000;
+  }
+
+  .border1 {
+    border: 1px solid #000000;
+  }
+
+  .border-3-sides {
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    border-left: 1px solid #000000;
+  }
+
+  .border-right {
+    border-right: 1px solid #000000;
+  }
+  .waybill-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 205mm;
+    min-height: 297mm;
+    margin: 0;
+  }
+
+  /* Just in case you ever render non-selected in DOM, don't print them */
+  .waybill-not-selected {
+    display: none !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}

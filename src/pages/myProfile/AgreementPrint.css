@@ -1,0 +1,88 @@
+/* src/pages/AgreementPrint.css */
+
+@media print {
+  /* 1. RESET PAGE */
+  @page {
+    margin: 10mm;
+    size: A4 portrait;
+  }
+
+  /* 2. NUCLEAR RESET (The Real Fix) */
+  /* Force EVERY element to lose its positioning context. 
+     This breaks the link between your Agreement and the Sidebar/Layout. */
+  body * {
+    visibility: hidden;
+    position: static !important; 
+    overflow: visible !important;
+  }
+
+  /* 3. RE-ACTIVATE AGREEMENT CONTAINER */
+  /* We must specifically target the container and its children to be visible */
+  #agreement-print-container,
+  #agreement-print-container * {
+    visibility: visible;
+    position: static !important; /* Keep children static flow */
+  }
+
+  /* 4. POSITION THE WRAPPER */
+  /* Now that all parents are static, 'absolute' will anchor to the PAGE, not the sidebar */
+  #agreement-print-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+
+    /* Force full width of the paper */
+    width: 100% !important;
+    margin-top: 10mm !important;
+    padding: 0 !important;
+
+    /* Ensure background is white */
+    /* background-color: white !important; */
+
+    /* Reset flex/grid from parent layouts */
+    display: block !important;
+  }
+
+  /* 5. CENTER THE CONTENT */
+  .agreement-content {
+    /* Use 90% width to create whitespace for centering */
+    width: 100% !important;
+    max-width: 250mm !important;
+
+    /* Center horizontally */
+    margin: 0 auto !important;
+
+    /* Remove screen styles */
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* 6. CERTIFICATE SECTION */
+  .certificate-section {
+    /* page-break-before: always; */
+    display: flex !important; /* Use flex to center the inner component */
+    justify-content: center !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+
+  /* Force Certificate Component to center */
+  .certificate-section > div {
+    margin: 0 auto !important;
+  }
+
+  /* 7. HIDE UI */
+  .tm_hide_print,
+  .print-button-container,
+  button {
+    display: none !important;
+  }
+
+  /* 8. GRAPHICS */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
